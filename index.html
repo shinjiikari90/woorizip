@@ -78,7 +78,7 @@
   <div id="app" class="max-w-xl mx-auto min-h-screen flex flex-col justify-between p-4 sm:p-6 shadow-xl bg-white/95 backdrop-blur-md">
 
     <!-- 1. 헤더 영역 (고정 안내 및 홈 버튼) -->
-    <header class="pb-4 border-b border-orange-100 flex items-center justify-between">
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md -mx-4 sm:-mx-6 -mt-4 sm:-mt-6 px-4 sm:px-6 pt-4 sm:pt-6 pb-4 border-b border-orange-100 flex items-center justify-between">
       <div class="flex items-center space-x-3 cursor-pointer" onclick="appState.goToHome()">
         <span class="text-3xl sm:text-4xl">🏡</span>
         <div>
@@ -496,12 +496,18 @@
         }, 3000);
       },
 
+      scrollToTop() {
+        // 화면·문항 전환 시 전환 중 끊김 없는 즉시 최상단 이동
+        window.scrollTo(0, 0);
+      },
+
       selectMember(memberId) {
         this.currentMember = FAMILY_MEMBERS[memberId];
         this.currentQuestionIdx = 0;
         this.answers = {};
         this.currentView = 'intro';
         this.render();
+        this.scrollToTop();
       },
 
       startSurvey() {
@@ -509,6 +515,7 @@
         this.currentQuestionIdx = 0;
         this.answers = {};
         this.render();
+        this.scrollToTop();
       },
 
       answerQuestion(score) {
@@ -518,7 +525,7 @@
         if (this.currentQuestionIdx < QUESTION_BANK.length - 1) {
           this.currentQuestionIdx++;
           this.render();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          this.scrollToTop();
         } else {
           this.finishSurvey();
         }
@@ -528,13 +535,14 @@
         if (this.currentQuestionIdx > 0) {
           this.currentQuestionIdx--;
           this.render();
+          this.scrollToTop();
         }
       },
 
       finishSurvey() {
         this.currentView = 'result';
         this.render();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        this.scrollToTop();
       },
 
       goToHome() {
@@ -552,6 +560,7 @@
         this.currentQuestionIdx = 0;
         this.answers = {};
         this.render();
+        this.scrollToTop();
       },
 
       render() {
@@ -730,7 +739,7 @@
           this.cachedResult = records[memberId].results;
           this.currentView = 'result';
           this.render();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          this.scrollToTop();
         }
       },
 
@@ -933,7 +942,7 @@
         this.cachedResult = results;
         this.currentView = 'result';
         this.render();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        this.scrollToTop();
       },
 
       /* ----------------------------------------------------
